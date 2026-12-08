@@ -11,9 +11,9 @@ RUN pip install --no-cache-dir akshare fastapi uvicorn gunicorn --upgrade
 RUN pip install --no-cache-dir aktools --upgrade
 
 # 特供版 akshare 包
-COPY akshare-1.20.65+local-py3-none-any.whl /tmp/
+COPY akshare-1.20.75+local-py3-none-any.whl /tmp/
 RUN pip uninstall -y akshare \
-    && pip install /tmp/akshare-1.20.65+local-py3-none-any.whl
+    && pip install /tmp/akshare-1.20.75+local-py3-none-any.whl
 
 # 设置工作目录
 ENV APP_HOME=/usr/local/lib/python3.13/site-packages/aktools
