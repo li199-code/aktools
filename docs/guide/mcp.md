@@ -18,7 +18,7 @@ AKTools 已上架 [MCP 官方注册表](https://registry.modelcontextprotocol.io
 - “AKShare 里有哪些和可转债相关的接口？”
 - “stock_zh_a_hist_em 这个接口有哪些参数，复权方式怎么填？”
 
-助手每次最多取回 1000 行数据（默认 100 行），适合查看具体某段时间、某只证券的数据。需要完整的大表格时，请让助手给出 CSV 下载地址（HTTP 方式），或改用 [HTTP API](usage.md#download) 下载。
+`get_data` 每次最多取回 1000 行数据（默认 100 行），适合查看具体某段时间、某只证券的数据。需要完整的大表格时，stdio 方式可用 [save_data](#save-data) 保存为本机 CSV 文件；HTTP 方式可让助手给出 CSV 下载地址，或改用 [HTTP API](usage.md#download) 下载。
 
 想让 AI 接着用这些数据写策略、跑回测，请看[与 AKQuant 联用](#akquant)。
 
@@ -29,7 +29,7 @@ AKTools 已上架 [MCP 官方注册表](https://registry.modelcontextprotocol.io
 | stdio（推荐） | 由 AI 助手自动启动 `aktools-mcp` 命令，不需要先运行服务 | 个人在自己电脑上使用 |
 | HTTP | 先运行 `python -m aktools`，助手连接 `http://127.0.0.1:8080/mcp` | 多人或多台电脑共用一个服务 |
 
-两种方式提供的工具完全相同。
+两种方式均提供 3 个只读查询工具；stdio 方式还提供 [save_data](#save-data)，用于把完整数据保存为本机 CSV 文件。
 
 ## stdio 方式 {#stdio}
 
@@ -150,7 +150,7 @@ Cursor 则在 `mcp.json` 的 `aktools` 下加上 `"headers": {"Authorization": "
 
 ## 提供的工具 {#tools}
 
-AKShare 有近千个接口，如果逐个注册成工具，会占满助手的上下文。因此 AKTools 只提供 3 个通用工具，由助手分步使用：
+AKShare 有近千个接口，如果逐个注册成工具，会占满助手的上下文。因此两种接入方式均提供以下 3 个通用只读工具，由助手分步使用：
 
 | 工具 | 作用 |
 | --- | --- |
@@ -173,7 +173,7 @@ AKShare 有近千个接口，如果逐个注册成工具，会占满助手的上
 
 - **保存位置**：文件保存在数据目录中，默认是用户目录下的 `.aktools/data`（如 `C:/Users/<用户名>/.aktools/data`、`/Users/<用户名>/.aktools/data`），可以在 MCP 配置的 `env` 中用 `AKTOOLS_DATA_DIR` 改到别处。助手不能指定保存路径。
 - **文件名**：由接口名和参数生成，相同的请求覆盖同一个文件；内容没有变化时不会重写。
-- **自动清理**：每次保存时，数据目录中超过 7 天的 CSV 文件会被删除。需要长期保留的文件请移到别处。
+- **文件保留**：保存时不再自动删除超过 7 天的 CSV 文件。请定期检查磁盘空间，手动清理不再需要的文件。
 - **编码**：不带 BOM 的 UTF-8。用 Excel 直接打开时中文可能显示为乱码，这种情况请改用 [HTTP API 的表格下载](usage.md#download)。
 - **需要确认**：这个工具会写文件，没有标注为只读，多数客户端在调用前会请你确认。
 - **HTTP 方式不提供**：HTTP 方式下服务可能在另一台机器上，文件对助手没有用，完整数据请用 `get_data` 返回的 CSV 下载地址。
