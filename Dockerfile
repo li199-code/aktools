@@ -8,7 +8,11 @@ RUN pip install --upgrade pip
 
 # 安装依赖
 RUN pip install --no-cache-dir akshare fastapi uvicorn gunicorn --upgrade
-RUN pip install --no-cache-dir aktools --upgrade
+# 从仓库源码安装 aktools：版本以仓库 aktools/_version.py 为准，
+# 源码变动会自动触发本层重建，不再受 PyPI 层缓存或镜像源同步延迟影响
+COPY pyproject.toml README.md LICENSE /tmp/aktools-src/
+COPY aktools /tmp/aktools-src/aktools
+RUN pip install --no-cache-dir /tmp/aktools-src && rm -rf /tmp/aktools-src
 
 # 特供版 akshare 包
 COPY akshare-1.20.94+local-py3-none-any.whl /tmp/

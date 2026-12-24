@@ -1,5 +1,13 @@
-# 镜像从 PyPI 安装 aktools，构建时不需要仓库内容
+# 只放行构建所需内容：Dockerfile、本地特供 wheel、aktools 仓库源码
 *
 # 例外：Dockerfile 需要读取本地特供 wheel，必须让它进入构建上下文
 !Dockerfile
 !*.whl
+# 例外：aktools 从仓库源码安装，版本跟随 aktools/_version.py
+!pyproject.toml
+!README.md
+!LICENSE
+!aktools
+!aktools/**
+# 不需要把字节码缓存带进构建上下文
+aktools/**/__pycache__
